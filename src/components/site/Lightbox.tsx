@@ -1,8 +1,13 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
-import { projects, projectSrc, type Project } from '../../data/projects';
+import { useTranslation } from 'react-i18next';
+import { projects, projectShots, type Project } from '../../data/projects';
 
-interface LightboxItem { title: string; tags: string; year: string }
+interface LightboxItem {
+  title: string; tags: string; year: string;
+  note?: { en: string; fr: string };
+  link?: string;
+}
 
 interface LightboxProps {
   index: number; // -1 = closed
@@ -10,7 +15,8 @@ interface LightboxProps {
   onNavigate: (next: number) => void;
   /** defaults to the game-art projects; pass a category's own list to keep navigation within it */
   items?: readonly LightboxItem[];
-  srcOf?: (item: LightboxItem) => string;
+  /** every image of an item, cover first */
+  srcsOf?: (item: LightboxItem) => string[];
 }
 
 /**
@@ -21,12 +27,14 @@ interface LightboxProps {
 export default function Lightbox({
   index, onClose, onNavigate,
   items = projects,
-  srcOf = (i) => projectSrc(i as Project),
+  srcsOf = (i) => projectShots(i as Project),
 }: LightboxProps) {
   const open = index >= 0;
   const count = items.length;
 
+  const { i18n } = useTranslation();
   const [display, setDisplay] = useState(-1);
+  const [shot, setShot] = useState(0);
   const rootRef = useRef<HTMLDivElement>(null);
   const wipeRef = useRef<HTMLDivElement>(null);
   const imgRef = useRef<HTMLImageElement>(null);
@@ -37,8 +45,18 @@ export default function Lightbox({
 
   const reduced = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  const prev = useCallback(() => onNavigate((index - 1 + count) % count), [index, count, onNavigate]);
-  const next = useCallback(() => onNavigate((index + 1) % count), [index, count, onNavigate]);
+  const shots = display >= 0 ? srcsOf(items[display]) : [];
+  const shotCount = shots.length;
+
+  // Arrows walk through the project's images first, then on to the next project
+  const prev = useCallback(() => {
+    if (shot > 0) setShot(shot - 1);
+    else onNavigate((index - 1 + count) % count);
+  }, [shot, index, count, onNavigate]);
+  const next = useCallback(() => {
+    if (shot < shotCount - 1) setShot(shot + 1);
+    else onNavigate((index + 1) % count);
+  }, [shot, shotCount, index, count, onNavigate]);
 
   // Orchestrate open / navigate / close
   useEffect(() => {
@@ -52,6 +70,7 @@ export default function Lightbox({
       }
       closing.current = false;
       setDisplay(index);
+      setShot(0);
     } else if (wasOpen.current && display >= 0 && !closing.current) {
       closing.current = true;
       const root = rootRef.current;
@@ -170,8 +189,8 @@ export default function Lightbox({
         >
           <img
             ref={imgRef}
-            src={srcOf(project)}
-            alt={project.title}
+            src={shots[shot]}
+            alt={shotCount > 1 ? `${project.title} — ${shot + 1}/${shotCount}` : project.title}
             className="lb-img max-h-full max-w-full object-contain"
             style={{ boxShadow: '0 30px 90px rgba(0,0,0,0.7)' }}
             onClick={(e) => e.stopPropagation()}
@@ -208,10 +227,41 @@ export default function Lightbox({
             <div className="font-mono mt-2 text-[11px] tracking-[0.25em]" style={{ color: 'var(--ember)' }}>
               {project.tags}
             </div>
+            {project.note && (
+              <p className="font-body mt-2 max-w-[640px] text-[13px] leading-snug" style={{ color: 'var(--text-dim)' }}>
+                {i18n.language?.startsWith('fr') ? project.note.fr : project.note.en}
+              </p>
+            )}
           </div>
-          <span className="font-mono text-[12px]" style={{ color: 'var(--text-dim)' }}>
-            {project.year}
-          </span>
+          <div className="flex flex-col items-start gap-3 sm:items-end">
+            {shotCount > 1 && (
+              <div className="flex gap-2">
+                {shots.map((src, i) => (
+                  <button
+                    key={src}
+                    onClick={() => setShot(i)}
+                    aria-label={`Image ${i + 1}`}
+                    aria-current={i === shot}
+                    className="overflow-hidden transition-opacity duration-300"
+                    style={{ width: 'clamp(46px, 5vw, 72px)', aspectRatio: '16/10', opacity: i === shot ? 1 : 0.5, border: `1px solid ${i === shot ? 'var(--ember)' : 'var(--line)'}` }}
+                  >
+                    <img src={src} alt="" className="h-full w-full object-cover" />
+                  </button>
+                ))}
+              </div>
+            )}
+            <span className="font-mono text-[12px]" style={{ color: 'var(--text-dim)' }}>
+              {project.year}
+              {project.link && (
+                <>
+                  {' · '}
+                  <a href={project.link} target="_blank" rel="noopener noreferrer" className="transition-colors duration-300 hover:text-[var(--ember)]">
+                    ARTSTATION ↗
+                  </a>
+                </>
+              )}
+            </span>
+          </div>
         </div>
       </div>
     </div>

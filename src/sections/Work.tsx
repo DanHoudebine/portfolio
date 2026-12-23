@@ -161,7 +161,7 @@ export default function Work() {
             {/* ——— Project slides ——— */}
             {featured.map((project, i) => (
               <div
-                key={project.img}
+                key={project.slug}
                 className="h-slide group relative flex h-full shrink-0 cursor-pointer items-end overflow-hidden"
                 style={{ width: '100vw' }}
                 onClick={() => setLightbox(globalIndex(project))}
@@ -173,7 +173,7 @@ export default function Work() {
                   alt={project.title}
                   loading={i === 0 ? 'eager' : 'lazy'}
                   className="slide-img pointer-events-none absolute"
-                  style={{ inset: '-12%', width: '124%', height: '124%', objectFit: 'cover', filter: 'saturate(0.88)' }}
+                  style={{ inset: '-12%', width: '124%', maxWidth: 'none', height: '124%', objectFit: 'cover', filter: 'saturate(0.88)' }}
                   draggable={false}
                 />
 
@@ -280,7 +280,7 @@ export default function Work() {
           <div className="flex flex-col" style={{ gap: 'clamp(70px, 9vw, 130px)' }}>
             {featured.map((project, i) => (
               <article
-                key={project.img}
+                key={project.slug}
                 data-reveal
                 className={`group grid cursor-pointer grid-cols-1 items-end gap-6 lg:grid-cols-12`}
                 data-cursor="hover"
@@ -353,7 +353,7 @@ export default function Work() {
           <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {archive.map((project) => (
               <article
-                key={project.img}
+                key={project.slug}
                 data-reveal
                 data-cursor="hover"
                 className="group cursor-pointer"

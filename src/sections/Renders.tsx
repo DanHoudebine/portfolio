@@ -6,11 +6,15 @@ import DistortImage from '../components/site/DistortImage';
 import useReveal from '../lib/useReveal';
 import { renders, renderSrc, type Render } from '../data/renders';
 
+/** Renders shown before the visitor asks for the full list. */
+const INITIAL = 6;
+
 /** Realistic product renders — a rubric outside the game-art work. */
 export default function Renders() {
   const { t } = useTranslation();
   const sectionRef = useRef<HTMLElement>(null);
   const [lightbox, setLightbox] = useState(-1);
+  const [showAll, setShowAll] = useState(false);
 
   useReveal(sectionRef);
 
@@ -40,10 +44,10 @@ export default function Renders() {
         </div>
 
         <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {renders.map((r, i) => (
+          {(showAll ? renders : renders.slice(0, INITIAL)).map((r, i) => (
             <article
               key={r.image}
-              data-reveal
+              {...(i < INITIAL ? { 'data-reveal': true } : {})}
               data-cursor="view"
               className="group cursor-pointer"
               onClick={() => setLightbox(i)}
@@ -86,6 +90,18 @@ export default function Renders() {
           ))}
         </div>
 
+        {!showAll && renders.length > INITIAL && (
+          <div className="mt-10 flex justify-center">
+            <button
+              onClick={() => setShowAll(true)}
+              className="font-mono text-[11px] tracking-[0.25em] transition-colors duration-300 hover:text-[var(--ember)]"
+              style={{ padding: '15px 26px', border: '1px solid var(--ember-deep)', color: 'var(--text)', background: 'rgba(255,122,47,0.06)' }}
+            >
+              {t('renders.showAll')} ({renders.length})
+            </button>
+          </div>
+        )}
+
         {/* Credit — Destours XXO bottle shape */}
         <p
           data-reveal
@@ -109,7 +125,7 @@ export default function Renders() {
         onClose={() => setLightbox(-1)}
         onNavigate={setLightbox}
         items={renders}
-        srcOf={(i) => renderSrc(i as Render)}
+        srcsOf={(i) => [renderSrc(i as Render)]}
       />
     </section>
   );

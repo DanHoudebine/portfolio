@@ -97,7 +97,7 @@ export default function Contact() {
       }}
     >
       <div className="mx-auto max-w-[1500px]">
-        <SectionHeading num="04" label={t('contact.label')} titleA={t('contact.titleA')} titleB={t('contact.titleB')} />
+        <SectionHeading num="05" label={t('contact.label')} titleA={t('contact.titleA')} titleB={t('contact.titleB')} />
 
         <div className="grid grid-cols-1 gap-14 lg:grid-cols-[1fr_minmax(260px,360px)] lg:gap-24">
           {/* Giant mail CTA */}
@@ -179,7 +179,7 @@ export default function Contact() {
               >
                 {time || '--:--:--'}
                 <span className="font-mono text-[10px] tracking-[0.25em]" style={{ color: 'var(--text-faint)' }}>
-                  PARIS — UTC+1
+                  FRANCE
                 </span>
               </div>
             </div>

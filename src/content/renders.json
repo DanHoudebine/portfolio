@@ -7,6 +7,36 @@
       "year": "2025"
     },
     {
+      "image": "renders/ak47_01_hero.png",
+      "title": "AK-47 — Hero",
+      "tags": "BLENDER · CYCLES · HARD SURFACE",
+      "year": "2026"
+    },
+    {
+      "image": "renders/inchcairn12_pack.png",
+      "title": "Inchcairn 12 — Étui & Bouteille",
+      "tags": "BLENDER · CYCLES · STUDIO LIGHTING",
+      "year": "2025"
+    },
+    {
+      "image": "renders/sauvelande_vsop_01_hero_pierre.png",
+      "title": "Sauvelande VSOP — Hero",
+      "tags": "BLENDER · CYCLES · STUDIO LIGHTING",
+      "year": "2025"
+    },
+    {
+      "image": "renders/inchcairn_peated_hero.png",
+      "title": "Inchcairn Peated — Cask Strength",
+      "tags": "BLENDER · CYCLES · STUDIO LIGHTING",
+      "year": "2025"
+    },
+    {
+      "image": "renders/ak47_03_macro.png",
+      "title": "AK-47 — Macro",
+      "tags": "BLENDER · CYCLES · MACRO",
+      "year": "2026"
+    },
+    {
       "image": "renders/render2.png",
       "title": "Destours XXO — Ambiance ¾",
       "tags": "BLENDER · CYCLES · STUDIO LIGHTING",
@@ -31,12 +61,6 @@
       "year": "2025"
     },
     {
-      "image": "renders/sauvelande_vsop_01_hero_pierre.png",
-      "title": "Sauvelande VSOP — Hero",
-      "tags": "BLENDER · CYCLES · STUDIO LIGHTING",
-      "year": "2025"
-    },
-    {
       "image": "renders/render7.jpg",
       "title": "Sauvelande VSOP — Macro",
       "tags": "BLENDER · CYCLES · MACRO",
@@ -55,21 +79,9 @@
       "year": "2025"
     },
     {
-      "image": "renders/inchcairn_peated_hero.png",
-      "title": "Inchcairn Peated — Cask Strength",
-      "tags": "BLENDER · CYCLES · STUDIO LIGHTING",
-      "year": "2025"
-    },
-    {
       "image": "renders/inchcairn12_macro.png",
       "title": "Inchcairn 12 — Macro",
       "tags": "BLENDER · CYCLES · MACRO",
-      "year": "2025"
-    },
-    {
-      "image": "renders/inchcairn12_pack.png",
-      "title": "Inchcairn 12 — Étui & Bouteille",
-      "tags": "BLENDER · CYCLES · STUDIO LIGHTING",
       "year": "2025"
     },
     {
@@ -85,21 +97,9 @@
       "year": "2025"
     },
     {
-      "image": "renders/ak47_01_hero.png",
-      "title": "AK-47 — Hero",
-      "tags": "BLENDER · CYCLES · HARD SURFACE",
-      "year": "2026"
-    },
-    {
       "image": "renders/ak47_02_profil.png",
       "title": "AK-47 — Profil",
       "tags": "BLENDER · CYCLES · HARD SURFACE",
-      "year": "2026"
-    },
-    {
-      "image": "renders/ak47_03_macro.png",
-      "title": "AK-47 — Macro",
-      "tags": "BLENDER · CYCLES · MACRO",
       "year": "2026"
     },
     {

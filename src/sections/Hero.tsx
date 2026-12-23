@@ -32,8 +32,8 @@ export default function Hero() {
 
       // Title lines rise with slight skew
       gsap.fromTo('.hero-rise',
-        { yPercent: 115, skewY: 4 },
-        { yPercent: 0, skewY: 0, duration: 1.25, ease: 'power4.out', stagger: 0.12, delay: introDelay },
+        { y: 0, yPercent: 115, skewY: 4 },
+        { y: 0, yPercent: 0, skewY: 0, duration: 1.25, ease: 'power4.out', stagger: 0.12, delay: introDelay },
       );
       gsap.fromTo('.hero-fade',
         { opacity: 0, y: 18 },

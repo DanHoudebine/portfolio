@@ -7,7 +7,7 @@ import useReveal from '../lib/useReveal';
 
 gsap.registerPlugin(ScrollTrigger);
 
-interface ExperienceItem { years: string; role: string; place: string }
+interface ExperienceItem { years: string; role: string; place: string; note?: string }
 interface Stat { value: string; label: string }
 
 
@@ -97,7 +97,7 @@ export default function About() {
       }}
     >
       <div className="mx-auto max-w-[1500px]">
-        <SectionHeading num="02" label={t('about.label')} titleA={t('about.titleA')} titleB={t('about.titleB')} />
+        <SectionHeading num="03" label={t('about.label')} titleA={t('about.titleA')} titleB={t('about.titleB')} />
 
         <div className="grid grid-cols-1 gap-14 lg:grid-cols-[340px_1fr] lg:gap-20">
           {/* Portrait */}
@@ -129,7 +129,7 @@ export default function About() {
                 className="font-mono absolute bottom-4 left-4 text-[10px] tracking-[0.3em]"
                 style={{ color: 'var(--text)', background: 'rgba(10,9,7,0.65)', padding: '6px 10px', border: '1px solid var(--line)' }}
               >
-                PARIS · FR — EST. 2019
+                FRANCE — EST. 2019
               </span>
             </div>
 
@@ -209,6 +209,11 @@ export default function About() {
                     style={{ fontSize: 'clamp(1.3rem, 2.2vw, 1.8rem)', lineHeight: 1, color: 'var(--text)' }}
                   >
                     {exp.role}
+                    {exp.note && (
+                      <span className="font-body mt-2 block text-[13px] leading-snug" style={{ color: 'var(--text-dim)' }}>
+                        {exp.note}
+                      </span>
+                    )}
                   </span>
                   <span className="font-mono text-[11px]" style={{ color: 'var(--text-faint)' }}>
                     {exp.place}

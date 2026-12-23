@@ -75,7 +75,7 @@ export default function Skills() {
       style={{ padding: 'clamp(90px, 12vw, 160px) clamp(20px, 4vw, 48px)', background: 'var(--bg)' }}
     >
       <div className="mx-auto max-w-[1500px]">
-        <SectionHeading num="03" label={t('skills.label')} titleA={t('skills.titleA')} titleB={t('skills.titleB')} />
+        <SectionHeading num="04" label={t('skills.label')} titleA={t('skills.titleA')} titleB={t('skills.titleB')} />
 
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-[minmax(280px,420px)_1fr] lg:gap-20">
           {/* Left — copy */}

@@ -4,6 +4,12 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
 gsap.registerPlugin(ScrollTrigger);
 
+/** Reveal mask with room for accents (É) and descenders (g), without shifting the layout. */
+const MASK = {
+  display: 'inline-block', overflow: 'hidden', verticalAlign: 'bottom',
+  padding: '0.16em 0.04em 0.2em', margin: '-0.16em -0.04em -0.2em',
+} as const;
+
 interface SectionHeadingProps {
   num: string;
   label: string;
@@ -44,8 +50,8 @@ export default function SectionHeading({ num, label, titleA, titleB }: SectionHe
         '-=0.3',
       )
       .fromTo(words,
-        { yPercent: 115, rotateZ: 1.5 },
-        { yPercent: 0, rotateZ: 0, duration: 1.05, ease: 'power4.out', stagger: 0.055 },
+        { y: 0, yPercent: 150, rotateZ: 1.5 },
+        { y: 0, yPercent: 0, rotateZ: 0, duration: 1.05, ease: 'power4.out', stagger: 0.055 },
         '-=0.25',
       );
 
@@ -71,17 +77,17 @@ export default function SectionHeading({ num, label, titleA, titleB }: SectionHe
         {wordsA.map((word, i) => (
           <span
             key={i}
-            style={{ display: 'inline-block', overflow: 'hidden', marginRight: '0.28em', verticalAlign: 'bottom' }}
+            style={{ ...MASK, marginRight: '0.24em' }}
           >
-            <span className="sh-word" style={{ display: 'inline-block', transform: 'translateY(115%)' }}>
+            <span className="sh-word" style={{ display: 'inline-block', transform: 'translateY(150%)' }}>
               {word}
             </span>
           </span>
         ))}
-        <span style={{ display: 'inline-block', overflow: 'hidden', verticalAlign: 'bottom' }}>
+        <span style={{ ...MASK }}>
           <span
             className="sh-word font-serif-i"
-            style={{ display: 'inline-block', color: 'var(--ember)', fontSize: '0.82em', letterSpacing: 0, transform: 'translateY(115%)' }}
+            style={{ display: 'inline-block', color: 'var(--ember)', fontSize: '0.82em', letterSpacing: 0, transform: 'translateY(150%)' }}
           >
             {titleB}
           </span>

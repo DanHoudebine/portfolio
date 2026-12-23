@@ -17,7 +17,7 @@ const resources = {
         kicker: 'PORTFOLIO — 2026',
         reel: 'REEL · UE5 / BLENDER',
         status: 'AVAILABLE FOR WORK',
-        location: 'PARIS, FRANCE',
+        location: 'NOUVELLE-AQUITAINE, FRANCE',
         scroll: 'SCROLL TO EXPLORE',
         tagline: 'worlds built to be explored',
       },
@@ -39,6 +39,7 @@ const resources = {
         intro:
           'Photoreal product & packaging visualization — studio lighting, material accuracy and composition, outside the game-art pipeline.',
         counter: 'RENDERS',
+        showAll: 'SEE ALL RENDERS',
         creditPrefix: 'DESTOURS XXO BOTTLE SHAPE DESIGNED BY',
       },
       about: {
@@ -48,17 +49,18 @@ const resources = {
         bio: 'Passionate environment artist specialized in crafting immersive, detailed worlds. I blend visual storytelling with technical performance to bring compelling video-game universes to life.',
         bio2: 'My expertise spans the full pipeline: modeling (3ds Max, Blender, ZBrush), PBR texturing (Substance 3D), photogrammetry (RealityCapture), real-time lighting and optimization on Unreal Engine 5 and Unity HDRP. Unreal 3D trainer since 2025; received Best Game award at GameJam — Ubisoft Montréal jury.',
         stats: [
-          { value: '6+', label: 'Years of 3D production' },
-          { value: '15', label: 'Worlds & props in this portfolio' },
+          { value: '4', label: 'Credited games' },
+          { value: '14', label: 'Worlds & props in this portfolio' },
           { value: '1×', label: 'Best Game — GameJam, Ubisoft Montréal jury' },
           { value: 'UE5 · UNITY', label: 'Real-time engines in production' },
         ],
         experienceHeading: 'EXPERIENCE',
         experience: [
+          { years: 'NOV — DEC 2026', role: 'Freelance Environment Artist', place: 'Remote', note: 'Short contract on an Unreal Engine 5 game: modular kit and PCG (project under NDA).' },
           { years: '2025 — 2026', role: 'Unreal Environment Artist Trainer', place: '3IS Education, Paris' },
-          { years: '2024 — 2025', role: 'Environment Artist / Lead 3D', place: 'Rebound CG, Angoulême' },
+          { years: '2024 — 2025', role: 'Environment Artist / Lead 3D', place: 'Rebound CG, Angoulême', note: 'Sole 3D artist in the studio. Tennis Manager 25, Tennis Manager 26 and Furyball.' },
           { years: '2022 — 2023', role: '3D VR Artist', place: 'JHH Applications, Bordeaux' },
-          { years: '2019 — 2024', role: 'Freelance 3D Artist', place: 'Various clients' },
+          { years: '2019 — 2024', role: 'Freelance 3D Artist', place: 'Various clients', note: 'Including props for The Infiltrators (Raging Noodles, Canada).' },
         ],
         cvHeading: 'RESUME',
         cvEnglish: 'CV — ENGLISH',
@@ -70,7 +72,7 @@ const resources = {
         titleA: 'GRAPHICS',
         titleB: 'settings',
         description:
-          'Over 6 years of professional experience in 3D environment art, from sculpting terrains to lighting final scenes — currently teaching UE5 environment art at 3IS Paris.',
+          '3D environment art from blockout to final lighting, with a technical side: PCG, Blueprint and shaders. UE5 environment art trainer at 3IS Paris.',
         hint: '// Spec sheet rendered as a graphics settings menu. Most presets are maxed.',
         categories: ['SOFTWARE', 'TECHNICAL', 'ARTISTIC'],
         levels: { ultra: 'ULTRA', high: 'HIGH', medium: 'MEDIUM', learning: 'LEARNING' },
@@ -103,6 +105,7 @@ const resources = {
           'Photogrammetry Pipeline',
           'Color & Light Theory',
           'Concept Interpretation',
+          'AI-Assisted 3D Pipeline (Blender + MCP)',
         ],
       },
       contact: {
@@ -118,7 +121,7 @@ const resources = {
       footer: {
         rights: '© 2026 DAN HOUDEBINE — ALL RIGHTS RESERVED.',
         tagline: 'DESIGNED & BUILT WITH PASSION',
-        location: 'PARIS, FRANCE',
+        location: 'NOUVELLE-AQUITAINE, FRANCE',
         backToTop: 'BACK TO TOP',
         marquee: ['ENVIRONMENT ART', 'LEVEL ART', 'LIGHTING', 'PHOTOGRAMMETRY', 'WORLD BUILDING'],
       },
@@ -138,7 +141,7 @@ const resources = {
         kicker: 'PORTFOLIO — 2026',
         reel: 'REEL · UE5 / BLENDER',
         status: 'DISPONIBLE',
-        location: 'PARIS, FRANCE',
+        location: 'NOUVELLE-AQUITAINE, FRANCE',
         scroll: 'DÉFILER POUR EXPLORER',
         tagline: 'des mondes faits pour être explorés',
       },
@@ -160,6 +163,7 @@ const resources = {
         intro:
           'Visualisation produit & packaging photoréaliste — éclairage studio, justesse des matériaux et composition, hors pipeline jeu vidéo.',
         counter: 'RENDUS',
+        showAll: 'VOIR TOUS LES RENDUS',
         creditPrefix: 'FORME DU FLACON DESTOURS XXO CONÇUE PAR',
       },
       about: {
@@ -169,17 +173,18 @@ const resources = {
         bio: "Artiste d'environnement passionné, spécialisé dans la création de mondes immersifs et détaillés, j'allie narration visuelle et performance technique pour donner vie à des univers de jeux vidéo convaincants.",
         bio2: "Mon expertise couvre l'ensemble du pipeline : modélisation (3ds Max, Blender, ZBrush), texturing PBR (Substance 3D), photogrammétrie (RealityCapture), éclairage temps réel et optimisation sur Unreal Engine 5 et Unity HDRP. Formateur 3D Unreal depuis 2025, j'ai également reçu le prix du meilleur jeu au GameJam — jury Ubisoft Montréal.",
         stats: [
-          { value: '6+', label: 'Années de production 3D' },
-          { value: '15', label: 'Mondes & props dans ce portfolio' },
+          { value: '4', label: 'Jeux crédités' },
+          { value: '14', label: 'Mondes & props dans ce portfolio' },
           { value: '1×', label: 'Meilleur jeu — GameJam, jury Ubisoft Montréal' },
           { value: 'UE5 · UNITY', label: 'Moteurs temps réel en production' },
         ],
         experienceHeading: 'EXPÉRIENCE',
         experience: [
+          { years: 'NOV — DÉC 2026', role: 'Environment Artist Freelance', place: 'Télétravail', note: 'Mission courte sur un jeu Unreal Engine 5 : kit modulaire et PCG (projet sous NDA).' },
           { years: '2025 — 2026', role: 'Formateur Environment Artist Unreal', place: '3IS Education, Paris' },
-          { years: '2024 — 2025', role: 'Environment Artist / Lead 3D', place: 'Rebound CG, Angoulême' },
+          { years: '2024 — 2025', role: 'Environment Artist / Responsable 3D', place: 'Rebound CG, Angoulême', note: 'Seul artiste 3D du studio. Tennis Manager 25, Tennis Manager 26 et Furyball.' },
           { years: '2022 — 2023', role: 'Artiste 3D VR', place: 'JHH Applications, Bordeaux' },
-          { years: '2019 — 2024', role: 'Artiste 3D Freelance', place: 'Clients variés' },
+          { years: '2019 — 2024', role: 'Artiste 3D Freelance', place: 'Clients variés', note: 'Dont des props pour The Infiltrators (Raging Noodles, Canada).' },
         ],
         cvHeading: 'CV',
         cvEnglish: 'CV — ENGLISH',
@@ -191,7 +196,7 @@ const resources = {
         titleA: 'RÉGLAGES',
         titleB: 'graphiques',
         description:
-          "Plus de 6 ans d'expérience professionnelle dans l'art environnemental 3D, du sculptage de terrains à l'éclairage des scènes finales — actuellement formateur 3D UE5 à la 3IS Paris.",
+          "Environnements 3D du blockout à l'éclairage final, avec une sensibilité technique : PCG, Blueprint et shaders. Formateur Environment Art UE5 à la 3IS Paris.",
         hint: '// Fiche technique présentée comme un menu de réglages graphiques.',
         categories: ['LOGICIELS', 'TECHNIQUE', 'ARTISTIQUE'],
         levels: { ultra: 'ULTRA', high: 'ÉLEVÉ', medium: 'MOYEN', learning: 'EN COURS' },
@@ -224,6 +229,7 @@ const resources = {
           'Pipeline Photogrammétrie',
           'Théorie Couleur & Lumière',
           'Interprétation de Concepts',
+          'Pipeline 3D assisté par IA (Blender + MCP)',
         ],
       },
       contact: {
@@ -239,7 +245,7 @@ const resources = {
       footer: {
         rights: '© 2026 DAN HOUDEBINE — TOUS DROITS RÉSERVÉS.',
         tagline: 'CONÇU & DÉVELOPPÉ AVEC PASSION',
-        location: 'PARIS, FRANCE',
+        location: 'NOUVELLE-AQUITAINE, FRANCE',
         backToTop: 'RETOUR EN HAUT',
         marquee: ['ENVIRONMENT ART', 'LEVEL ART', 'LIGHTING', 'PHOTOGRAMMÉTRIE', 'WORLD BUILDING'],
       },
