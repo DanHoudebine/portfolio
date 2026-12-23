@@ -110,7 +110,7 @@ const resources = {
         titleA: "LET'S BUILD",
         titleB: 'worlds together',
         description:
-          'Available for freelance projects, full-time positions, and creative collaborations. Based in Paris — working remotely worldwide.',
+          'Available for freelance projects, full-time positions, and creative collaborations. Working remotely worldwide.',
         emailCta: 'WRITE ME',
         socialsLabel: 'ELSEWHERE',
         localTime: 'LOCAL TIME',
@@ -231,7 +231,7 @@ const resources = {
         titleA: 'CONSTRUISONS',
         titleB: 'des mondes ensemble',
         description:
-          'Disponible pour des projets freelance, des postes en CDI et des collaborations créatives. Basé à Paris — travaille à distance partout dans le monde.',
+          'Disponible pour des projets freelance, des postes en CDI et des collaborations créatives. Travaille à distance partout dans le monde.',
         emailCta: 'ÉCRIVEZ-MOI',
         socialsLabel: 'AILLEURS',
         localTime: 'HEURE LOCALE',
